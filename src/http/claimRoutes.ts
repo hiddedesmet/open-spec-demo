@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { CLAIM_STATUSES, type ClaimStatus } from '../db/schema.ts';
 import { submitClaim } from '../domain/claimSubmission.ts';
 import { parseEurToCents } from '../domain/money.ts';
 import type { AppDependencies } from './app.ts';
@@ -16,6 +17,16 @@ interface SubmissionFields {
 
 function badRequest(message: string): HttpError {
   return new HttpError(400, message);
+}
+
+function queryString(value: unknown, name: string): string | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (typeof value !== 'string') {
+    throw badRequest(`${name} must be a single string`);
+  }
+  return value;
 }
 
 function parseSubmissionBody(body: unknown): SubmissionFields {
@@ -69,11 +80,31 @@ function parseClaimId(raw: string): number | undefined {
 export function createClaimRoutes(deps: AppDependencies): Router {
   const router = Router();
 
+  router.get('/employees', (_req, res) => {
+    res.json(deps.employees.list());
+  });
+
   router.post('/claims', (req, res) => {
     const actor = requireActor(req, deps.employees);
     const fields = parseSubmissionBody(req.body);
     const claim = submitClaim(deps.claims, { employeeId: actor.id, ...fields });
     res.status(201).location(`/claims/${claim.id}`).json(toClaimResponse(claim));
+  });
+
+  router.get('/claims', (req, res) => {
+    const employeeId = queryString(req.query.employeeId, 'employeeId');
+    const rawStatus = queryString(req.query.status, 'status');
+    const managerId = queryString(req.query.managerId, 'managerId');
+    const status = rawStatus === undefined ? undefined : CLAIM_STATUSES.find((value) => value === rawStatus);
+    if (rawStatus !== undefined && status === undefined) {
+      throw badRequest(`Invalid status: ${rawStatus}`);
+    }
+
+    res.json(
+      deps.claims
+        .list({ employeeId, status: status as ClaimStatus | undefined, managerId })
+        .map(toClaimResponse),
+    );
   });
 
   router.get('/claims/:id', (req, res) => {

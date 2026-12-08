@@ -70,6 +70,8 @@ Use these ids in the `X-Employee-Id` header. `carol` has no manager, so a claim 
 | Method | Path                    | Description | Docs |
 |--------|-------------------------|-------------|------|
 | `POST` | `/claims`               | Submit a claim. Needs `X-Employee-Id`. | [docs/claims-api.md](docs/claims-api.md) |
+| `GET`  | `/employees`            | List employees and their managers. | [docs/listing-api.md](docs/listing-api.md) |
+| `GET`  | `/claims`               | List claims, with optional employee, status, and manager filters. | [docs/listing-api.md](docs/listing-api.md) |
 | `GET`  | `/claims/:id`           | Retrieve a claim and its current status. No identity needed. | [docs/claims-api.md](docs/claims-api.md) |
 | `POST` | `/claims/:id/decision`  | The claimant's manager approves or rejects a pending claim. Needs `X-Employee-Id`. | [docs/decisions-api.md](docs/decisions-api.md) |
 
@@ -79,6 +81,12 @@ Use these ids in the `X-Employee-Id` header. `carol` has no manager, so a claim 
 npm run typecheck  # type-check with tsc
 npm test           # run the test suite (Vitest)
 ```
+
+## Web frontend
+
+Start the service with `npm start` and open [http://localhost:3000](http://localhost:3000). Choose an employee from the **Acting as** menu to submit claims and view that employee's claims. When the selected employee manages others, the page also shows their pending claims for approval or rejection.
+
+The employee selection is saved in this browser. This is a demo identity selector, not authentication: as described below, anyone who can reach the service can act as any employee. The UI displays errors returned by the API; the API remains authoritative for claim policy and manager permissions.
 
 ## Limitations
 

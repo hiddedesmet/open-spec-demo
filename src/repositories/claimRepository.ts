@@ -46,6 +46,12 @@ export interface PendingDecision {
   reason: string | null;
 }
 
+export interface ClaimListFilters {
+  employeeId?: string;
+  status?: ClaimStatus;
+  managerId?: string;
+}
+
 interface ClaimRow {
   id: number;
   employee_id: string;
@@ -69,7 +75,7 @@ interface StatusHistoryRow {
 }
 
 const CLAIM_COLUMNS =
-  'id, employee_id, amount_cents, description, receipt_attached, status, rejection_reason, created_at, updated_at';
+  'claims.id, claims.employee_id, claims.amount_cents, claims.description, claims.receipt_attached, claims.status, claims.rejection_reason, claims.created_at, claims.updated_at';
 
 function toClaim(row: ClaimRow): Claim {
   return {
@@ -135,6 +141,36 @@ export class ClaimRepository {
       | ClaimRow
       | undefined;
     return row ? toClaim(row) : undefined;
+  }
+
+  list(filters: ClaimListFilters = {}): Claim[] {
+    const conditions: string[] = [];
+    const params: string[] = [];
+
+    if (filters.employeeId !== undefined) {
+      conditions.push('claims.employee_id = ?');
+      params.push(filters.employeeId);
+    }
+    if (filters.status !== undefined) {
+      conditions.push('claims.status = ?');
+      params.push(filters.status);
+    }
+    if (filters.managerId !== undefined) {
+      conditions.push('employees.manager_id = ?');
+      params.push(filters.managerId);
+    }
+
+    const where = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const rows = this.db
+      .prepare(
+        `SELECT ${CLAIM_COLUMNS}
+         FROM claims
+         JOIN employees ON employees.id = claims.employee_id
+         ${where}
+         ORDER BY claims.created_at DESC, claims.id DESC`,
+      )
+      .all(...params) as unknown as ClaimRow[];
+    return rows.map(toClaim);
   }
 
   listStatusHistory(claimId: number): StatusHistoryEntry[] {

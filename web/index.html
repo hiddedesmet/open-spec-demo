@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expense claims</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Expense claims</h1>
+      <label class="actor">
+        Acting as
+        <select id="employee-select" aria-label="Acting employee" disabled>
+          <option value="">Loading…</option>
+        </select>
+      </label>
+    </header>
+    <p id="global-message" class="message error" role="alert" hidden></p>
+
+    <main>
+      <section class="card" aria-labelledby="submit-heading">
+        <h2 id="submit-heading">Submit a claim</h2>
+        <form id="claim-form" novalidate>
+          <label>
+            Amount (EUR)
+            <input id="claim-amount" name="amountEur" type="text" inputmode="decimal" placeholder="e.g. 42.50" required />
+          </label>
+          <label>
+            Description
+            <input id="claim-description" name="description" type="text" maxlength="500" required />
+          </label>
+          <label class="checkbox">
+            <input id="claim-receipt" name="receiptAttached" type="checkbox" />
+            Receipt attached
+          </label>
+          <button type="submit">Submit claim</button>
+        </form>
+        <p id="submit-message" class="message" role="status" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="my-claims-heading">
+        <h2 id="my-claims-heading">My claims</h2>
+        <p id="my-claims-message" class="message error" role="alert" hidden></p>
+        <table class="claims">
+          <thead>
+            <tr>
+              <th>Submitted</th>
+              <th>Amount</th>
+              <th>Description</th>
+              <th>Receipt</th>
+              <th>Status</th>
+              <th>Rejection reason</th>
+            </tr>
+          </thead>
+          <tbody id="my-claims-body"></tbody>
+        </table>
+        <p id="my-claims-empty" class="empty" hidden>No claims yet.</p>
+      </section>
+
+      <section id="approvals" class="card" aria-labelledby="approvals-heading" hidden>
+        <h2 id="approvals-heading">Pending approvals</h2>
+        <p id="approvals-message" class="message" role="status" hidden></p>
+        <table class="claims">
+          <thead>
+            <tr>
+              <th>Submitted</th>
+              <th>Employee</th>
+              <th>Amount</th>
+              <th>Description</th>
+              <th>Receipt</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody id="approvals-body"></tbody>
+        </table>
+        <p id="approvals-empty" class="empty" hidden>No claims waiting for your approval.</p>
+      </section>
+    </main>
+  </body>
+</html>

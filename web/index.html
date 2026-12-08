@@ -43,38 +43,42 @@
       <section class="card" aria-labelledby="my-claims-heading">
         <h2 id="my-claims-heading">My claims</h2>
         <p id="my-claims-message" class="message error" role="alert" hidden></p>
-        <table class="claims">
-          <thead>
-            <tr>
-              <th>Submitted</th>
-              <th>Amount</th>
-              <th>Description</th>
-              <th>Receipt</th>
-              <th>Status</th>
-              <th>Rejection reason</th>
-            </tr>
-          </thead>
-          <tbody id="my-claims-body"></tbody>
-        </table>
+        <div class="table-scroll" role="region" aria-labelledby="my-claims-heading" tabindex="0">
+          <table class="claims">
+            <thead>
+              <tr>
+                <th>Submitted</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Receipt</th>
+                <th>Status</th>
+                <th>Rejection reason</th>
+              </tr>
+            </thead>
+            <tbody id="my-claims-body"></tbody>
+          </table>
+        </div>
         <p id="my-claims-empty" class="empty" hidden>No claims yet.</p>
       </section>
 
       <section id="approvals" class="card" aria-labelledby="approvals-heading" hidden>
         <h2 id="approvals-heading">Pending approvals</h2>
         <p id="approvals-message" class="message" role="status" hidden></p>
-        <table class="claims">
-          <thead>
-            <tr>
-              <th>Submitted</th>
-              <th>Employee</th>
-              <th>Amount</th>
-              <th>Description</th>
-              <th>Receipt</th>
-              <th>Decision</th>
-            </tr>
-          </thead>
-          <tbody id="approvals-body"></tbody>
-        </table>
+        <div class="table-scroll" role="region" aria-labelledby="approvals-heading" tabindex="0">
+          <table class="claims">
+            <thead>
+              <tr>
+                <th>Submitted</th>
+                <th>Employee</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Receipt</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="approvals-body"></tbody>
+          </table>
+        </div>
         <p id="approvals-empty" class="empty" hidden>No claims waiting for your approval.</p>
       </section>
     </main>
